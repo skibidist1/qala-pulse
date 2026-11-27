@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#F3EEE4; --ink:#1C2B2D; --teal:#0E7C7B; --sun:#F2B33D; --calm:#2E9E6B; --hot:#C9423A; --busy:#E3793B; --mid:#E0B33A; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); font-family: Manrope, sans-serif; color: var(--ink); }
+.scene { position: absolute; inset: 0; display: none; }
+body[data-s="intro"] .intro, body[data-s="how"] .how, body[data-s="end"] .end { display: block; }
+@keyframes up { from { opacity: 0; transform: translateY(60px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes fadeout { to { opacity: 0; transform: translateY(-40px); } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.a { opacity: 0; animation: up .7s cubic-bezier(.2,.9,.3,1.2) forwards; }
+.p { opacity: 0; animation: pop .6s cubic-bezier(.2,.9,.3,1.3) forwards; }
+h1, .big { font-family: Unbounded, sans-serif; letter-spacing: -0.02em; }
+/* intro */
+.intro .bg { position: absolute; inset: 0; background: radial-gradient(circle at 70% 40%, #F6CDB0 0, transparent 45%), radial-gradient(circle at 20% 80%, #CBE8D6 0, transparent 40%); }
+.intro .crowd { position: absolute; left: 140px; top: 150px; }
+.intro .crowd .big { font-size: 230px; font-weight: 800; color: var(--hot); line-height: 1; }
+.intro .crowd p { font-size: 58px; font-weight: 800; margin-top: 10px; }
+.intro .crowd small { display: block; font-size: 34px; color: #6B7774; font-weight: 700; margin-top: 8px; }
+.intro .people { position: absolute; right: 140px; top: 430px; width: 700px; display: flex; flex-wrap: wrap; gap: 10px; }
+.intro .people i { width: 44px; height: 44px; border-radius: 50%; background: var(--hot); opacity: 0; animation: pop .35s forwards; }
+.intro .calm { position: absolute; left: 140px; top: 560px; font-size: 64px; font-weight: 800; }
+.intro .calm b { color: var(--calm); }
+.intro .phase1 { animation: fadeout .5s 5.6s forwards; }
+.intro .logo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 40px; }
+.intro .logo svg { width: 220px; height: 220px; }
+.intro .logo h1 { font-size: 170px; }
+/* how */
+.how h1 { position: absolute; left: 120px; top: 80px; font-size: 84px; }
+.how .row { position: absolute; left: 120px; right: 120px; top: 260px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.how .c { background: #FFFDF8; border: 2px solid #E4DCCD; border-radius: 34px; padding: 34px; height: 560px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 18px; }
+.how .c b { font-family: Unbounded; font-size: 38px; }
+.how .c span { font-size: 28px; color: #4a5757; font-weight: 700; }
+.how .tag { align-self: flex-start; background: var(--ink); color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 24px; font-weight: 800; }
+.how .tbl { font: 700 22px/1.6 Manrope; color: #6B7774; border-top: 2px dashed #E4DCCD; padding-top: 12px; }
+.how .tbl em { font-style: normal; color: var(--ink); float: right; }
+.how .bars { display: flex; align-items: flex-end; gap: 16px; height: 200px; margin-top: auto; }
+.how .bars i { flex: 1; border-radius: 12px 12px 4px 4px; transform-origin: 50% 100%; transform: scaleY(0); animation: grow .7s cubic-bezier(.2,.9,.3,1.2) forwards; }
+.how svg.map { margin-top: auto; }
+.how svg.map path { stroke: #1C2B2D; stroke-width: 3; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 2s ease forwards; }
+.how .photos { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.how .photos div { height: 120px; border-radius: 16px; background-size: cover; background-position: center; }
+.how .stamp { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); font: 800 44px Unbounded; color: var(--teal); white-space: nowrap; }
+/* end */
+.end { background: var(--ink); color: #fff; }
+.end .w { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.end h1 { font-size: 170px; color: #fff; }
+.end p { font-size: 58px; font-weight: 800; }
+.end p b { color: var(--sun); }
+.end .url { font: 700 44px Unbounded; color: #9BD8CF; }
+.end .foot { position: absolute; bottom: 60px; width: 100%; text-align: center; font-size: 30px; color: #9fb0ad; font-weight: 700; }
+</style></head>
+<body>
+<!-- INTRO: 0-10s -->
+<section class="scene intro"><div class="bg"></div>
+  <div class="phase1">
+    <div class="crowd"><div class="big a" style="animation-delay:.3s">207 000</div><p class="a" style="animation-delay:.7s">туристов летом на Алаколе</p><small class="a" style="animation-delay:1s">июль–сентябрь 2025 · БНС РК</small></div>
+    <div class="people" id="people"></div>
+    <div class="calm a" style="animation-delay:3.2s">А рядом — <b>свободно.</b></div>
+  </div>
+  <div class="logo"><svg class="p" style="animation-delay:6.1s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1C2B2D"/><path d="M5 22h7l3-8 5 15 4-11 3 4h8" fill="none" stroke="#F2B33D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 class="a" style="animation-delay:6.4s">Qala Pulse</h1></div>
+</section>
+<!-- HOW: 0-18s -->
+<section class="scene how">
+  <h1 class="a" style="animation-delay:.1s">Как мы это сделали</h1>
+  <div class="row">
+    <div class="c a" style="animation-delay:1.6s"><span class="tag">1 · данные</span><b>Бюро нацстатистики</b><span>«О деятельности мест размещения», 2025</span>
+      <div class="tbl">Almaty city <em>2 487 889</em><br>Astana city <em>1 604 825</em><br>Mangystau <em>426 818</em><br>Ulytau <em>33 162</em></div></div>
+    <div class="c a" style="animation-delay:5.2s"><span class="tag">2 · сезоны</span><b>20 регионов × 4 сезона</b><span>квартал = разность нарастающих итогов</span>
+      <div class="bars"><i style="background:#2E9E6B;height:25%;animation-delay:5.9s"></i><i style="background:#E0B33A;height:45%;animation-delay:6.1s"></i><i style="background:#C9423A;height:100%;animation-delay:6.3s"></i><i style="background:#2E9E6B;height:27%;animation-delay:6.5s"></i></div></div>
+    <div class="c a" style="animation-delay:7.8s"><span class="tag">3 · границы</span><b>Новые области 2022</b><span>Абай, Жетісу, Ұлытау собраны из районов</span>
+      <svg class="map" viewBox="0 0 300 200"><path style="animation-delay:8.3s;fill:#F6CDB0" d="M20 90 L70 40 L150 30 L210 20 L280 60 L270 120 L230 170 L150 180 L90 160 L40 140 Z"/><path style="animation-delay:9s;fill:none" d="M150 30 L160 110 L230 170 M90 160 L160 110 L270 120"/></svg></div>
+    <div class="c a" style="animation-delay:10.8s"><span class="tag">4 · визитки</span><b>Википедия + погода</b><span>фото и описания мест, погода Open-Meteo вживую</span>
+      <div class="photos" id="photos"></div></div>
+  </div>
+  <div class="stamp a" style="animation-delay:14.4s">Ни одной выдуманной цифры ✓</div>
+</section>
+<!-- END: 0-5s -->
+<section class="scene end"><div class="w">
+  <svg class="p" style="animation-delay:.1s;width:150px;height:150px" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F3EEE4"/><path d="M5 22h7l3-8 5 15 4-11 3 4h8" fill="none" stroke="#C9423A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1 class="a" style="animation-delay:.3s">Qala Pulse</h1>
+  <p class="a" style="animation-delay:.8s">Езжай туда, где тебя <b>ждут.</b></p>
+  <div class="url a" style="animation-delay:1.4s">qala-pulse-mu.vercel.app</div></div>
+  <div class="foot a" style="animation-delay:1.8s">Órleu Hack 2026 · кейс 2 «Путешествие по Казахстану» · қаз · рус · eng · 中文</div>
+</section>
+<script>
+const s = new URLSearchParams(location.search).get('s') || 'intro';
+document.body.dataset.s = s;
+const ppl = document.getElementById('people');
+for (let i = 0; i < 96; i++) { const e = document.createElement('i'); e.style.animationDelay = (0.9 + i * 0.022) + 's'; ppl.appendChild(e); }
+const imgs = (window.PHOTOS || []);
+document.getElementById('photos').innerHTML = imgs.map((u, i) => `<div class="p" style="background-image:url('${u}');animation-delay:${11.6 + i * 0.35}s"></div>`).join('');
+</script>
+</body></html>
