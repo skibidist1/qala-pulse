@@ -60,6 +60,24 @@
     $('kpis').querySelectorAll('[data-key]').forEach((d) => { d.onclick = () => select(d.dataset.key); });
   }
 
+  // ---------- first screen: where to go now (calmest regions this season with something to see) ----------
+  function renderGoNow() {
+    $('goTitle').textContent = fill(t().goTitle, t().seasonNames[state.q]);
+    const top3 = [...places].sort((a, b) => vis(b) - vis(a)).slice(0, 3);
+    const share = Math.round(100 * top3.reduce((x, p) => x + vis(p), 0) / KZ.q[state.q].visitors);
+    $('goShare').textContent = t().loadShare.replace('{a}', top3.map((p) => p.name[state.lang].split(' · ')[0]).join(', ')).replace('{p}', share);
+    const pick = places.filter((p) => visible(p) && p.s.year.places >= 60).sort((a, b) => vis(a) - vis(b)).slice(0, 4);
+    const busiest = places.filter(visible).sort((a, b) => vis(b) - vis(a))[0];
+    $('goNow').innerHTML = pick.map((p) => {
+      const s = [...p.sights].sort((a, b) => (b.n || 0) - (a.n || 0)).map((x) => ({ x, i: sightInfo(x) })).find((o) => o.i.img) || { x: p.sights[0], i: {} };
+      const img = s.i.img ? s.i.img : '';
+      return `<button class="go" data-key="${p.key}" ${img ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.75)),url('${esc(img)}')"` : ''}>
+        <span class="gotag">${fill(t().goFewer, (vis(busiest) / Math.max(vis(p), 1)).toFixed(0))}</span>
+        <b>${p.name[state.lang]}</b><span>${esc(s.x[state.lang])}${s.x.n ? ' · 🏞' : ''}</span><span>${fmt(vis(p))} · ${fmt(price(p))} ${t().perNight}</span></button>`;
+    }).join('');
+    $('goNow').querySelectorAll('.go').forEach((b) => { b.onclick = () => select(b.dataset.key); });
+  }
+
   // ---------- map: regions as coloured areas, city names on top ----------
   const svg = d3.select('#map');
   let proj, path, regions = null;
@@ -154,7 +172,7 @@
 
   const mapLink = (s, p) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.en + ', ' + p.name.en.split(' · ')[0] + ', Kazakhstan');
   const compact = (n) => new Intl.NumberFormat({ zh: 'zh-CN', en: 'en-US', kk: 'kk-KZ', ru: 'ru-RU' }[state.lang], { notation: 'compact', maximumFractionDigits: 0 }).format(n);
-  const times = (x) => (x >= 2 ? Math.round(x) : x.toFixed(1)).toLocaleString();
+  const times = (x) => (x >= 2 ? String(Math.round(x)) : x.toFixed(1).replace('.', ','));
   function renderDetail() {
     const box = $('detail');
     const p = byKey[state.sel];
@@ -169,6 +187,8 @@
       <div class="hero" ${hero ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.65)),url('${esc(hero.img.replace(/\/\d+px-/, '/960px-'))}')"` : ''}>
         <small>${p.region[state.lang]}</small><h2>${p.name[state.lang]}</h2>
         <span class="badge" style="background:${COLORS[lv]}">${t().levels[lv]} · ${t().seasonNames[state.q]}</span>
+        <span class="badge" style="background:rgba(0,0,0,.45)">${fill(t().seasonX, (v / (p.s.q.reduce((x, y) => x + y.visitors, 0) / 4)).toFixed(1).replace('.', state.lang === 'en' || state.lang === 'zh' ? '.' : ','))}</span>
+        <button class="share" id="share">🔗 ${t().share}</button>
         <div class="wx" id="wx"></div>
       </div>
       ${few ? `<p class="warn">${fill(t().fewHotels, p.s.year.places)}</p>` : ''}
@@ -188,6 +208,7 @@
       <div><p class="sub">${t().season}</p><div class="bars">${p.s.q.map((x, i) => `<div class="${i === state.q ? 'on' : ''}"><span>${compact(x.visitors)}</span><i style="height:${(x.visitors / maxV) * 70}px;background:${COLORS[level(x.visitors)]}"></i><span>${t().seasons[i]}</span></div>`).join('')}</div></div>
       <div><p class="sub">${t().alt}</p><p class="note" style="margin:-2px 0 6px">${t().altRule}</p>${alts.length ? `<ul class="alts">${alts.map((a) => `<li data-key="${a.key}"><div><b>${a.name[state.lang]}</b><span>${fmt(vis(a))} · ${fill(t().altFewer, times(v / Math.max(vis(a), 1)))}</span></div><span class="save">${fill(t().altSave, fmt(price(p) - price(a)))}</span></li>`).join('')}</ul>` : `<p class="empty" style="margin:0">${t().noAlt}</p>`}</div>`;
     box.querySelectorAll('.alts li').forEach((li) => { li.onclick = () => select(li.dataset.key); });
+    $('share').onclick = async () => { try { await navigator.clipboard.writeText(location.href); $('share').textContent = '✓ ' + t().copied; } catch { prompt('', location.href); } };
     $('tN').oninput = (e) => { state.nights = Number(e.target.value); renderDetail(); };
     $('tP').oninput = (e) => { state.people = Number(e.target.value); renderDetail(); };
     weather(p).then((w) => {
@@ -222,7 +243,7 @@
     state.sel = key; syncUrl(); renderAll();
     if (window.innerWidth < 980) $('detail').scrollIntoView({ behavior: 'smooth' });
   }
-  function renderAll() { renderChrome(); renderKpis(); renderMap(); renderList(); renderDetail(); renderPlan(); }
+  function renderAll() { renderChrome(); renderGoNow(); renderKpis(); renderMap(); renderList(); renderDetail(); renderPlan(); }
 
   renderAll();
   initMap();
