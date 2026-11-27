@@ -145,3 +145,17 @@ a { color: var(--teal); }
 .grid { align-items: start; }
 
 .sight h3 .kind { font: 700 11px Manrope, sans-serif; color: #1E6B48; background: #CBE8D6; border-radius: 999px; padding: 2px 8px; vertical-align: 3px; white-space: nowrap; }
+
+.gonow { padding: 0 28px 14px; }
+.gonow h2 { font-size: 18px; margin: 4px 0 10px; }
+.gorow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.go { font: inherit; text-align: left; border: 0; cursor: pointer; min-height: 190px; border-radius: 18px; padding: 14px; color: #fff; background: var(--ink) center/cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; box-shadow: 0 20px 40px -25px rgba(0,0,0,.5); transition: transform .2s; }
+.go:hover { transform: translateY(-3px); }
+.go b { font: 700 20px Unbounded, sans-serif; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.go span { font-size: 13px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.go .gotag { align-self: flex-start; background: #2E9E6B; border-radius: 999px; padding: 3px 9px; margin-bottom: auto; text-shadow: none; }
+@media (max-width: 980px) { .gonow { padding: 0 16px 12px; } .gorow { grid-template-columns: 1fr 1fr; } }
+
+.gonow .load { margin: 0 0 6px; font-weight: 800; font-size: 15px; color: #C9423A; }
+.hero .badge + .badge { margin-top: 6px; }
+.hero .share { align-self: flex-start; margin-top: 8px; font: 700 13px Manrope, sans-serif; border: 0; border-radius: 999px; padding: 6px 12px; background: rgba(255,255,255,.9); color: var(--ink); cursor: pointer; }
