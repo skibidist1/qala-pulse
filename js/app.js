@@ -140,7 +140,7 @@
       .sort((a, b) => (price(a) - price(b))).slice(0, 3);
   }
   // Wikipedia search matched a different object for these (checked by hand): hide photo and text rather than mislead.
-  const BAD = new Set(['Старый город', 'Дендропарк', 'Скала Окжетпес', 'Нацпарк Алтын-Эмель', 'Озеро Бурабай', 'Караван-Сарай']);
+  const BAD = new Set(['Старый город', 'Дендропарк', 'Скала Окжетпес', 'Нацпарк Алтын-Эмель', 'Озеро Бурабай', 'Караван-Сарай', 'Плато Ассы']);
   function sightInfo(s) {
     const w = SIGHTS[s.ru];
     if (!w || BAD.has(s.ru)) return { img: null, text: '', url: null };
