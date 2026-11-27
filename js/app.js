@@ -177,9 +177,9 @@
         <div><b>${fmt(price(p))} ₸</b><span>${t().night}<br>${fill(t().vsKzT, fmt(KZ.year.price) + ' ₸')}</span></div>
         <div><b>${fmt(p.s.year.places)}</b><span>${{ ru: 'гостиниц и баз', kk: 'қонақүй мен база', en: 'hotels and resorts', zh: '住宿设施' }[state.lang]}</span></div>
       </div>
-      <div><p class="sub">${t().sights}</p><div class="sights">${p.sights.map((s) => { const i = sightInfo(s); return `
+      <div><p class="sub">${t().sights}</p><div class="sights">${[...p.sights].sort((a, b) => (b.n || 0) - (a.n || 0)).map((s) => { const i = sightInfo(s); return `
         <article class="sight">${i.img ? `<img src="${esc(i.img)}" alt="${esc(s[state.lang])}" loading="lazy">` : '<div class="noimg">📍</div>'}
-          <div><h3>${esc(s[state.lang])}</h3><p>${esc(i.text) || t().noText}</p><p class="links">${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${t().more} ↗</a>` : ''}<a href="${mapLink(s, p)}" target="_blank" rel="noopener">${t().onMap} ↗</a></p></div></article>`; }).join('')}</div></div>
+          <div><h3>${esc(s[state.lang])}${s.n ? ` <span class="kind">🏞 ${t().natureTag}</span>` : ''}</h3><p>${esc(i.text) || t().noText}</p><p class="links">${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${t().more} ↗</a>` : ''}<a href="${mapLink(s, p)}" target="_blank" rel="noopener">${t().onMap} ↗</a></p></div></article>`; }).join('')}</div></div>
       <div class="tripbox"><p class="sub">${t().trip}</p>
         <div class="tripctl"><label><input type="range" id="tN" min="1" max="7" value="${state.nights}"> <b>${state.nights}</b> ${t().nights}</label>
         <label><input type="range" id="tP" min="1" max="6" value="${state.people}"> <b>${state.people}</b> ${t().people}</label></div>

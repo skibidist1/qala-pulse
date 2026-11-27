@@ -1,5 +1,6 @@
 window.I18N = {
   ru: {
+    natureTag: 'природа',
     onMap: 'На карте',
     kmh: 'км/ч',
     fewHotels: 'Здесь всего {n} мест размещения на весь регион: туристов мало ещё и потому, что их негде селить. Бронируйте заранее.',
@@ -51,6 +52,7 @@ window.I18N = {
     open: 'Открыть',
   },
   kk: {
+    natureTag: 'табиғат',
     onMap: 'Картада',
     kmh: 'км/сағ',
     fewHotels: 'Бүкіл өңірде тек {n} орналастыру орны бар: турист аз болуы — тұратын жер аз болғандықтан да. Алдын ала брондаңыз.',
@@ -102,6 +104,7 @@ window.I18N = {
     open: 'Ашу',
   },
   en: {
+    natureTag: 'nature',
     onMap: 'On the map',
     kmh: 'km/h',
     fewHotels: 'Only {n} places to stay in the whole region: few tourists partly because there is little to stay in. Book ahead.',
@@ -153,6 +156,7 @@ window.I18N = {
     open: 'Open',
   },
   zh: {
+    natureTag: '自然景观',
     onMap: '在地图上查看',
     kmh: '公里/时',
     fewHotels: '整个地区只有 {n} 家住宿设施：游客少的部分原因是住处少。请提前预订。',
