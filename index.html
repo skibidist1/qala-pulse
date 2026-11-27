@@ -23,6 +23,7 @@
   <div class="chips" id="types"></div>
 </section>
 
+<p class="datanote" id="dataNote"></p>
 <section class="kpis" id="kpis"></section>
 
 <main class="grid">
@@ -31,10 +32,6 @@
     <div class="legend" id="legend"></div>
   </section>
   <aside class="card detail" id="detail"></aside>
-  <section class="card list">
-    <div class="listhead"><h2 id="listTitle"></h2><div class="seg small" id="sorts"></div></div>
-    <ol id="rank"></ol>
-  </section>
   <section class="card plan">
     <h2 id="planTitle"></h2>
     <div class="planrow">
@@ -44,15 +41,21 @@
     </div>
     <ol id="planOut" class="planout"></ol>
   </section>
+  <section class="card list">
+    <div class="listhead"><h2 id="listTitle"></h2><div class="seg small" id="sorts"></div></div>
+    <ol id="rank"></ol>
+  </section>
 </main>
 
 <footer class="foot"><details><summary id="how"></summary><p id="howText"></p></details>
-<p class="src">Данные: <a href="https://stat.gov.kz/en/industries/business-statistics/stat-tourism/spreadsheets/" target="_blank" rel="noopener">stat.gov.kz</a> · погода: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Órleu Hack 2026, кейс 2 «Путешествие по Казахстану»</p></footer>
+<p class="src" id="src"></p></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<noscript><p style="padding:20px">Qala Pulse needs JavaScript.</p></noscript>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
 <script src="data/stats.js"></script>
 <script src="data/places.js"></script>
+<script src="data/sights.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 </body>

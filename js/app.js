@@ -1,181 +1,198 @@
 (() => {
-  const S = window.STATS, P = window.PLACES, I = window.I18N;
+  const S = window.STATS, P = window.PLACES, I = window.I18N, SIGHTS = window.SIGHTS || {};
   const KZ = S.republicofkazakhstan;
   const params = new URLSearchParams(location.search);
   const state = {
-    lang: params.get('lang') || (localGet('lang')) || 'ru',
-    q: Number(params.get('q') ?? defaultQuarter()),
-    type: 'all', sort: 'calm', sel: params.get('city') || null,
+    lang: params.get('lang') || localGet('lang') || browserLang(),
+    q: Number(params.get('q') ?? Math.floor(new Date().getMonth() / 3)),
+    type: 'all', sort: 'calm', sel: params.get('city') || 'astanacity', nights: 2, people: 2,
   };
   if (!I[state.lang]) state.lang = 'ru';
+  if (!(state.q >= 0 && state.q <= 3)) state.q = 0;
   const t = () => I[state.lang];
   const fmt = (n) => Math.round(n).toLocaleString(state.lang === 'zh' ? 'zh-CN' : state.lang === 'en' ? 'en-US' : 'ru-RU');
   const fill = (s, n) => s.replace('{n}', n);
-
+  function browserLang() { const l = (navigator.language || 'ru').slice(0, 2).toLowerCase(); return { kk: 'kk', ru: 'ru', en: 'en', zh: 'zh' }[l] || (l === 'uk' || l === 'be' ? 'ru' : 'en'); }
   function localGet(k) { try { return localStorage.getItem('qp.' + k); } catch { return null; } }
   function localSet(k, v) { try { localStorage.setItem('qp.' + k, v); } catch { /* private mode */ } }
-  function defaultQuarter() { return Math.floor(new Date().getMonth() / 3); }
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // Merge stats into places once.
   const places = P.filter((p) => S[p.key]).map((p) => ({ ...p, s: S[p.key] }));
-  const occ = (p, q = state.q) => p.s.q[q].occ;
+  const byKey = Object.fromEntries(places.map((p) => [p.key, p]));
   const vis = (p, q = state.q) => p.s.q[q].visitors;
   const price = (p) => p.s.year.price;
-  const level = (o) => (o < 25 ? 0 : o < 35 ? 1 : o < 45 ? 2 : 3);
-  const COLORS = ['var(--calm)', 'var(--mid)', 'var(--busy)', 'var(--hot)'];
-  const color = (o) => COLORS[level(o)];
+  // Crowd level = tourists who stayed in the region this season (BNS). Thresholds split the 20 regions roughly in quarters.
+  const LV = [60000, 110000, 200000];
+  const level = (v) => (v < LV[0] ? 0 : v < LV[1] ? 1 : v < LV[2] ? 2 : 3);
+  const COLORS = ['#2E9E6B', '#E0B33A', '#E3793B', '#C9423A'];
+  const FILLS = ['#CBE8D6', '#F5E3AE', '#F6CDB0', '#EDB0AA'];
   const visible = (p) => state.type === 'all' || p.types.includes(state.type);
-
   const $ = (id) => document.getElementById(id);
   const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); Object.assign(e, attrs); if (html) e.innerHTML = html; return e; };
 
-  // ---------- static chrome ----------
+  // ---------- chrome ----------
   function renderChrome() {
     document.documentElement.lang = state.lang;
     $('tagline').textContent = t().tagline;
-    $('langs').replaceChildren(...['kk', 'ru', 'en', 'zh'].map((l) => {
-      const b = el('button', { className: l === state.lang ? 'on' : '', textContent: { kk: 'Қаз', ru: 'Рус', en: 'Eng', zh: '中文' }[l] });
-      b.onclick = () => { state.lang = l; localSet('lang', l); renderAll(); };
-      return b;
-    }));
-    $('seasons').replaceChildren(...t().seasons.map((s, i) => {
-      const b = el('button', { className: i === state.q ? 'on' : '', textContent: s });
-      b.onclick = () => { state.q = i; renderAll(); };
-      return b;
-    }));
-    $('types').replaceChildren(...Object.entries(t().types).map(([k, v]) => {
-      const b = el('button', { className: k === state.type ? 'on' : '', textContent: v });
-      b.onclick = () => { state.type = k; renderAll(); };
-      return b;
-    }));
-    $('sorts').replaceChildren(...[['calm', t().sortCalm], ['busy', t().sortBusy], ['cheap', t().sortCheap]].map(([k, v]) => {
-      const b = el('button', { className: k === state.sort ? 'on' : '', textContent: v });
-      b.onclick = () => { state.sort = k; renderList(); renderChrome(); };
-      return b;
-    }));
-    $('listTitle').textContent = t().listTitle;
-    $('planTitle').textContent = t().planTitle;
-    $('planWhen').textContent = t().planWhen;
-    $('planWhat').textContent = t().planWhat;
-    $('planBudget').textContent = t().planBudget;
-    $('how').textContent = t().how;
-    $('howText').textContent = t().howText;
-    $('legend').innerHTML = t().levels.map((l, i) => `<span><i style="background:${COLORS[i]}"></i>${l}</span>`).join('');
+    const btns = (box, items, on, click) => $(box).replaceChildren(...items.map(([k, v]) => { const b = el('button', { className: k === on ? 'on' : '', textContent: v }); b.onclick = () => click(k); return b; }));
+    btns('langs', [['kk', 'Қаз'], ['ru', 'Рус'], ['en', 'Eng'], ['zh', '中文']], state.lang, (l) => { state.lang = l; localSet('lang', l); renderAll(); });
+    btns('seasons', t().seasons.map((s, i) => [i, s]), state.q, (i) => { state.q = i; syncUrl(); renderAll(); });
+    btns('types', Object.entries(t().types), state.type, (k) => { state.type = k; renderAll(); });
+    btns('sorts', [['calm', t().sortCalm], ['busy', t().sortBusy], ['cheap', t().sortCheap]], state.sort, (k) => { state.sort = k; renderChrome(); renderList(); });
+    document.title = 'Qala Pulse — ' + t().tagline;
+    $('src').innerHTML = t().src;
+    $('dataNote').textContent = t().dataNote;
+    for (const id of ['listTitle', 'planTitle', 'planWhen', 'planWhat', 'planBudget', 'how', 'howText']) $(id).textContent = t()[id];
+    $('legend').innerHTML = `<b>${t().busyHow}</b>` + t().levels.map((l, i) => `<span><i style="background:${FILLS[i]};border-color:${COLORS[i]}"></i>${l}</span>`).join('');
   }
 
-  // ---------- KPIs ----------
   function renderKpis() {
     const vs = places.filter(visible);
-    const busiest = [...vs].sort((a, b) => occ(b) - occ(a))[0];
-    const calmest = [...vs].sort((a, b) => occ(a) - occ(b))[0];
+    const most = [...vs].sort((a, b) => vis(b) - vis(a))[0];
+    const least = [...vs].sort((a, b) => vis(a) - vis(b))[0];
     const cheapest = [...vs].sort((a, b) => price(a) - price(b))[0];
-    const total = vs.reduce((s, p) => s + vis(p), 0);
-    const k = (key, big, small, p) => `<div class="kpi" ${p ? `data-key="${p.key}"` : ''}><b>${big}</b><span>${small}</span></div>`;
+    const k = (big, small, p) => `<div class="kpi" ${p ? `data-key="${p.key}"` : ''}><b>${big}</b><span>${small}</span></div>`;
     $('kpis').innerHTML =
-      k('t', fmt(total), t().kTourists) +
-      k('b', `${occ(busiest)}%`, `${t().kBusiest}: <em>${busiest.name[state.lang]}</em>`, busiest) +
-      k('c', `${occ(calmest)}%`, `${t().kCalmest}: <em>${calmest.name[state.lang]}</em>`, calmest) +
-      k('p', `${fmt(price(cheapest))} ₸`, `${t().kCheapest}: <em>${cheapest.name[state.lang]}</em>`, cheapest);
+      k(fmt(KZ.q[state.q].visitors), t().kTourists) +
+      k(fmt(vis(most)), `${t().kBusiest}: <em>${most.name[state.lang]}</em>`, most) +
+      k(fmt(vis(least)), `${t().kCalmest}: <em>${least.name[state.lang]}</em>`, least) +
+      k(`${fmt(price(cheapest))} ₸`, `${t().kCheapest}: <em>${cheapest.name[state.lang]}</em>`, cheapest);
     $('kpis').querySelectorAll('[data-key]').forEach((d) => { d.onclick = () => select(d.dataset.key); });
   }
 
-  // ---------- map ----------
+  // ---------- map: regions as coloured areas, city names on top ----------
   const svg = d3.select('#map');
-  let proj = null, mapReady = false;
+  let proj, path, regions = null;
   async function initMap() {
     const W = 960, H = 560;
-    proj = d3.geoMercator().center([67, 48.2]).scale(1220).translate([W / 2, H / 2]);
     try {
-      const world = await fetch('data/countries-50m.json').then((r) => r.json());
-      const all = topojson.feature(world, world.objects.countries).features;
-      const kz = all.find((f) => f.id === '398');
-      proj.fitExtent([[30, 30], [W - 30, H - 40]], kz);
-      const path = d3.geoPath(proj);
-      svg.insert('g', ':first-child').selectAll('path').data(all.filter((f) => f.id !== '398')).join('path').attr('class', 'nb').attr('d', path);
-      svg.insert('path', 'g.dots').datum(kz).attr('class', 'land').attr('d', path);
-    } catch (e) { /* offline: dots on a blank field are still readable */ }
-    svg.append('g').attr('class', 'dots');
-    svg.append('g').attr('class', 'labels');
-    mapReady = true;
-    renderMap();
+      const [world, reg] = await Promise.all([
+        fetch('data/countries-50m.json').then((r) => r.json()).catch(() => null),
+        fetch('data/regions.geojson').then((r) => r.json()),
+      ]);
+      regions = reg.features;
+      proj = d3.geoMercator().fitExtent([[20, 20], [W - 20, H - 30]], reg);
+      path = d3.geoPath(proj);
+      if (world) {
+        const nb = topojson.feature(world, world.objects.countries).features.filter((f) => f.id !== '398');
+        svg.append('g').selectAll('path').data(nb).join('path').attr('class', 'nb').attr('d', path);
+      }
+      svg.append('g').attr('class', 'regs');
+      svg.append('g').attr('class', 'towns');
+      renderMap();
+    } catch (e) {
+      svg.append('text').attr('x', 480).attr('y', 280).attr('text-anchor', 'middle').text('map failed to load');
+    }
   }
   function renderMap() {
-    if (!mapReady) return;
-    const r = d3.scaleSqrt().domain([0, 750000]).range([4, 40]);
-    const xy = (p) => proj([p.lon, p.lat]);
-    const sorted = [...places].sort((a, b) => vis(b) - vis(a));
-    svg.select('g.dots').selectAll('circle').data(sorted, (d) => d.key).join('circle')
-      .attr('class', (d) => 'dot' + (visible(d) ? '' : ' dim') + (d.key === state.sel ? ' sel' : ''))
-      .attr('cx', (d) => xy(d)[0]).attr('cy', (d) => xy(d)[1])
-      .attr('r', (d) => r(vis(d))).style('fill', (d) => color(occ(d)))
-      .on('click', (_, d) => select(d.key))
-      .selectAll('title').data((d) => [d]).join('title').text((d) => `${d.name[state.lang]} · ${occ(d)}% · ${fmt(vis(d))}`);
-    const lg = svg.select('g.labels').selectAll('g').data(sorted, (d) => d.key).join((enter) => {
-      const g = enter.append('g');
-      g.append('text').attr('class', 'lbl');
-      g.append('text').attr('class', 'pct');
+    if (!regions) return;
+    svg.select('g.regs').selectAll('path').data(regions, (d) => d.properties.key).join('path')
+      .attr('d', path)
+      .attr('class', (d) => 'reg' + (d.properties.key === state.sel ? ' sel' : '') + (byKey[d.properties.key] && !visible(byKey[d.properties.key]) ? ' dim' : ''))
+      .style('fill', (d) => { const p = byKey[d.properties.key]; return p ? FILLS[level(vis(p))] : '#eee'; })
+      .style('stroke', (d) => { const p = byKey[d.properties.key]; return d.properties.key === state.sel ? '#1C2B2D' : p ? COLORS[level(vis(p))] : '#ccc'; })
+      .on('click', (_, d) => select(d.properties.key))
+      .selectAll('title').data((d) => [d]).join('title')
+      .text((d) => { const p = byKey[d.properties.key]; return p ? `${p.region[state.lang]} · ${fmt(vis(p))} · ${fmt(price(p))} ₸` : ''; });
+    // keep the selected outline on top
+    svg.select('g.regs').selectAll('path.sel').raise();
+    const towns = svg.select('g.towns').selectAll('g').data(places, (d) => d.key).join((en) => {
+      const g = en.append('g').attr('class', 'town');
+      g.append('circle').attr('r', 3.5);
+      g.append('text');
       return g;
     });
-    lg.select('.lbl').attr('class', (d) => 'lbl' + (visible(d) ? '' : ' dim'))
-      .attr('x', (d) => xy(d)[0] + r(vis(d)) + 4).attr('y', (d) => xy(d)[1] + 4)
-      .text((d) => d.name[state.lang].split(' · ')[0]);
-    lg.select('.pct').attr('x', (d) => xy(d)[0]).attr('y', (d) => xy(d)[1] + 4)
-      .text((d) => (r(vis(d)) > 15 && visible(d) ? occ(d) + '%' : ''));
+    towns.attr('transform', (d) => `translate(${proj([d.lon, d.lat])})`)
+      .attr('class', (d) => 'town' + (visible(d) ? '' : ' dim') + (d.key === state.sel ? ' sel' : ''))
+      .on('click', (_, d) => select(d.key));
+    towns.select('text').attr('x', (d) => (['almatycity', 'shymkentcity'].includes(d.key) ? -7 : 7)).attr('text-anchor', (d) => (['almatycity', 'shymkentcity'].includes(d.key) ? 'end' : 'start'))
+      .attr('y', 4).text((d) => d.name[state.lang].split(' · ')[0]);
   }
 
   // ---------- ranking ----------
   function renderList() {
     const vs = places.filter(visible);
-    const key = { calm: (a, b) => occ(a) - occ(b), busy: (a, b) => occ(b) - occ(a), cheap: (a, b) => price(a) - price(b) }[state.sort];
+    const key = { calm: (a, b) => vis(a) - vis(b), busy: (a, b) => vis(b) - vis(a), cheap: (a, b) => price(a) - price(b) }[state.sort];
+    const max = Math.max(...places.map((p) => vis(p)));
     $('rank').replaceChildren(...vs.sort(key).map((p, i) => {
       const li = el('li', { className: p.key === state.sel ? 'sel' : '' },
-        `<span class="n">${i + 1}</span><span class="nm">${p.name[state.lang]}</span><span class="bar"><i style="width:${Math.min(100, occ(p) / 60 * 100)}%;background:${color(occ(p))}"></i></span><span class="v">${state.sort === 'cheap' ? fmt(price(p) / 1000) + 'k ₸' : occ(p) + '%'}</span>`);
+        `<span class="n">${i + 1}</span><span class="nm">${p.name[state.lang]}</span><span class="bar"><i style="width:${Math.max(3, vis(p) / max * 100)}%;background:${COLORS[level(vis(p))]}"></i></span><span class="v">${state.sort === 'cheap' ? fmt(price(p)) + ' ₸' : fmt(vis(p))}</span>`);
       li.onclick = () => select(p.key);
       return li;
     }));
   }
 
-  // ---------- detail ----------
+  // ---------- city card ----------
   const wxCache = {};
   async function weather(p) {
     if (wxCache[p.key]) return wxCache[p.key];
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`;
     const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 6000);
     try {
-      const j = await fetch(url, { signal: ac.signal }).then((r) => r.json());
-      wxCache[p.key] = j.current; return j.current;
+      const j = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`, { signal: ac.signal }).then((r) => r.json());
+      if (!j || !j.current || typeof j.current.temperature_2m !== 'number') throw new Error('bad weather reply');
+      return (wxCache[p.key] = j.current);
     } finally { clearTimeout(timer); }
   }
   const wxIcon = (c) => (c === 0 ? '☀️' : c <= 3 ? '⛅' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️');
 
   function alternatives(p) {
-    return places.filter((o) => o.key !== p.key && o.types.some((x) => p.types.includes(x)) && occ(o) <= occ(p) - 5 && price(o) <= price(p) - 1000)
-      .sort((a, b) => (occ(a) + price(a) / 1000) - (occ(b) + price(b) / 1000)).slice(0, 3);
+    return places.filter((o) => o.key !== p.key && o.s.year.places >= 60 && o.types.some((x) => p.types.includes(x)) && vis(o) <= vis(p) * 0.6 && price(o) <= price(p) - 1000)
+      .sort((a, b) => (price(a) - price(b))).slice(0, 3);
+  }
+  // Wikipedia search matched a different object for these (checked by hand): hide photo and text rather than mislead.
+  const BAD = new Set(['Старый город', 'Дендропарк', 'Скала Окжетпес', 'Нацпарк Алтын-Эмель', 'Озеро Бурабай', 'Караван-Сарай']);
+  function sightInfo(s) {
+    const w = SIGHTS[s.ru];
+    if (!w || BAD.has(s.ru)) return { img: null, text: '', url: null };
+    const by = w.by || {};
+    // kk readers read Russian; for en/zh we show nothing rather than Cyrillic
+    const loc = by[state.lang] || (state.lang === 'kk' ? by.ru : state.lang === 'zh' ? by.en : null) || {};
+    let text = (loc.text || '').replace(/\s*\([^)]{0,120}\)/g, '');
+    if (text.length > 260) text = text.slice(0, 260).replace(/[\s,;:][^\s]*$/, '') + '…';
+    return { img: w.img, text, url: loc.url || (by.ru || {}).url, en: (by.en || {}).title };
   }
 
+  const mapLink = (s, p) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.en + ', ' + p.name.en.split(' · ')[0] + ', Kazakhstan');
+  const compact = (n) => new Intl.NumberFormat({ zh: 'zh-CN', en: 'en-US', kk: 'kk-KZ', ru: 'ru-RU' }[state.lang], { notation: 'compact', maximumFractionDigits: 0 }).format(n);
+  const times = (x) => (x >= 2 ? Math.round(x) : x.toFixed(1)).toLocaleString();
   function renderDetail() {
     const box = $('detail');
-    const p = places.find((x) => x.key === state.sel);
+    const p = byKey[state.sel];
     if (!p) { box.innerHTML = `<p class="empty">${t().pick}</p>`; return; }
-    const o = occ(p), lv = level(o);
-    const maxO = Math.max(...p.s.q.map((x) => x.occ), 1);
+    const v = vis(p), lv = level(v);
+    const maxV = Math.max(...p.s.q.map((x) => x.visitors), 1);
     const alts = alternatives(p);
+    const few = p.s.year.places < 60;
+    const stay = price(p) * state.nights * state.people;
+    const hero = p.sights.map(sightInfo).find((x) => x.img);
     box.innerHTML = `
-      <div class="dhead"><small>${p.region[state.lang]}</small><h2>${p.name[state.lang]}</h2>
-        <span class="badge" style="background:${color(o)}">${t().levels[lv]} · ${t().seasonNames[state.q]}</span></div>
-      <div class="stats3">
-        <div><b>${o}%</b><span>${t().occ}<br>${fill(t().vsKz, KZ.q[state.q].occ)}</span></div>
-        <div><b>${fmt(vis(p))}</b><span>${t().tourists}</span></div>
-        <div><b>${fmt(price(p))}</b><span>${t().perNight}<br>${t().vsKz.replace('{n}%', fmt(KZ.year.price) + ' ₸')}</span></div>
+      <div class="hero" ${hero ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.65)),url('${esc(hero.img.replace(/\/\d+px-/, '/960px-'))}')"` : ''}>
+        <small>${p.region[state.lang]}</small><h2>${p.name[state.lang]}</h2>
+        <span class="badge" style="background:${COLORS[lv]}">${t().levels[lv]} · ${t().seasonNames[state.q]}</span>
+        <div class="wx" id="wx"></div>
       </div>
-      <div><p class="sub">${t().season}</p><div class="bars">${p.s.q.map((x, i) => `<div class="${i === state.q ? 'on' : ''}"><span>${x.occ}%</span><i style="height:${(x.occ / maxO) * 70}px;background:${color(x.occ)}"></i><span>${t().seasons[i]}</span></div>`).join('')}</div></div>
-      <div><p class="sub">${t().weather}</p><div class="wx" id="wx">…</div></div>
-      <div><p class="sub">${t().sights}</p><ul class="sights">${p.sights.map((s) => `<li>${s[state.lang]}</li>`).join('')}</ul></div>
-      <div><p class="sub">${t().alt}</p>${alts.length ? `<ul class="alts">${alts.map((a) => `<li data-key="${a.key}"><div><b>${a.name[state.lang]}</b><span>${occ(a)}% · ${fill(t().altLess, Math.round(o - occ(a)))}</span></div><span class="save">${fill(t().altSave, fmt(price(p) - price(a)))}</span></li>`).join('')}</ul>` : `<p class="empty" style="margin:0">${t().noAlt}</p>`}</div>`;
+      ${few ? `<p class="warn">${fill(t().fewHotels, p.s.year.places)}</p>` : ''}
+      <div class="stats3">
+        <div><b>${fmt(v)}</b><span>${t().tourists}</span></div>
+        <div><b>${fmt(price(p))} ₸</b><span>${t().night}<br>${fill(t().vsKzT, fmt(KZ.year.price) + ' ₸')}</span></div>
+        <div><b>${fmt(p.s.year.places)}</b><span>${{ ru: 'гостиниц и баз', kk: 'қонақүй мен база', en: 'hotels and resorts', zh: '住宿设施' }[state.lang]}</span></div>
+      </div>
+      <div><p class="sub">${t().sights}</p><div class="sights">${p.sights.map((s) => { const i = sightInfo(s); return `
+        <article class="sight">${i.img ? `<img src="${esc(i.img)}" alt="${esc(s[state.lang])}" loading="lazy">` : '<div class="noimg">📍</div>'}
+          <div><h3>${esc(s[state.lang])}</h3><p>${esc(i.text) || t().noText}</p><p class="links">${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${t().more} ↗</a>` : ''}<a href="${mapLink(s, p)}" target="_blank" rel="noopener">${t().onMap} ↗</a></p></div></article>`; }).join('')}</div></div>
+      <div class="tripbox"><p class="sub">${t().trip}</p>
+        <div class="tripctl"><label><input type="range" id="tN" min="1" max="7" value="${state.nights}"> <b>${state.nights}</b> ${t().nights}</label>
+        <label><input type="range" id="tP" min="1" max="6" value="${state.people}"> <b>${state.people}</b> ${t().people}</label></div>
+        <p class="total"><b>${fmt(stay)} ₸</b> <span>= ${fmt(price(p))} × ${state.nights} × ${state.people}</span></p>
+        <p class="note">${t().tripNote}</p></div>
+      <div><p class="sub">${t().season}</p><div class="bars">${p.s.q.map((x, i) => `<div class="${i === state.q ? 'on' : ''}"><span>${compact(x.visitors)}</span><i style="height:${(x.visitors / maxV) * 70}px;background:${COLORS[level(x.visitors)]}"></i><span>${t().seasons[i]}</span></div>`).join('')}</div></div>
+      <div><p class="sub">${t().alt}</p><p class="note" style="margin:-2px 0 6px">${t().altRule}</p>${alts.length ? `<ul class="alts">${alts.map((a) => `<li data-key="${a.key}"><div><b>${a.name[state.lang]}</b><span>${fmt(vis(a))} · ${fill(t().altFewer, times(v / Math.max(vis(a), 1)))}</span></div><span class="save">${fill(t().altSave, fmt(price(p) - price(a)))}</span></li>`).join('')}</ul>` : `<p class="empty" style="margin:0">${t().noAlt}</p>`}</div>`;
     box.querySelectorAll('.alts li').forEach((li) => { li.onclick = () => select(li.dataset.key); });
+    $('tN').oninput = (e) => { state.nights = Number(e.target.value); renderDetail(); };
+    $('tP').oninput = (e) => { state.people = Number(e.target.value); renderDetail(); };
     weather(p).then((w) => {
-      if (state.sel !== p.key) return;
-      $('wx').innerHTML = `<span style="font-size:26px">${wxIcon(w.weather_code)}</span><b>${Math.round(w.temperature_2m)}°C</b><span>${Math.round(w.wind_speed_10m)} km/h</span>`;
+      if (state.sel !== p.key || !$('wx')) return;
+      $('wx').innerHTML = `${wxIcon(w.weather_code)} <b>${Math.round(w.temperature_2m)}°C</b> · ${Math.round(w.wind_speed_10m)} ${t().kmh}`;
     }).catch(() => { if ($('wx')) $('wx').textContent = t().weatherFail; });
   }
 
@@ -189,25 +206,24 @@
     const run = () => {
       $('pBudgetV').textContent = fmt(Number(bud.value)) + ' ₸';
       const q = Number(when.value), ty = what.value, b = Number(bud.value);
-      const res = places.filter((p) => (ty === 'all' || p.types.includes(ty)) && price(p) <= b)
-        .sort((a, b2) => occ(a, q) - occ(b2, q)).slice(0, 3);
-      $('planOut').innerHTML = res.length ? res.map((p) => `<li data-key="${p.key}" data-q="${q}"><b>${p.name[state.lang]}</b><span>${occ(p, q)}% · ${t().levels[level(occ(p, q))]} · ${fmt(price(p))} ${t().perNight}</span><br><span>${p.sights.slice(0, 2).map((s) => s[state.lang]).join(', ')}</span></li>`).join('') : `<li class="none">${t().planNone}</li>`;
+      const res = places.filter((p) => (ty === 'all' || p.types.includes(ty)) && price(p) <= b && p.s.year.places >= 60).sort((a, c) => vis(a, q) - vis(c, q)).slice(0, 3);
+      $('planOut').innerHTML = res.length ? res.map((p) => `<li data-key="${p.key}" data-q="${q}"><b>${p.name[state.lang]}</b><span>${fmt(vis(p, q))} · ${t().levels[level(vis(p, q))]} · ${fmt(price(p))} ${t().perNight}</span><br><span>${p.sights.slice(0, 2).map((s) => s[state.lang]).join(', ')}</span></li>`).join('') : `<li class="none">${t().planNone}</li>`;
       $('planOut').querySelectorAll('li[data-key]').forEach((li) => { li.onclick = () => { state.q = Number(li.dataset.q); select(li.dataset.key); }; });
     };
     when.onchange = what.onchange = bud.oninput = run;
     run();
   }
 
+  function syncUrl() {
+    const u = new URL(location.href); u.searchParams.set('city', state.sel); u.searchParams.set('q', state.q); u.searchParams.set('lang', state.lang);
+    history.replaceState(null, '', u);
+  }
   function select(key) {
-    state.sel = key;
-    const u = new URL(location.href); u.searchParams.set('city', key); u.searchParams.set('q', state.q); history.replaceState(null, '', u);
-    renderAll();
+    state.sel = key; syncUrl(); renderAll();
     if (window.innerWidth < 980) $('detail').scrollIntoView({ behavior: 'smooth' });
   }
-
   function renderAll() { renderChrome(); renderKpis(); renderMap(); renderList(); renderDetail(); renderPlan(); }
 
-  if (!state.sel) state.sel = 'almatycity';
   renderAll();
   initMap();
 })();
