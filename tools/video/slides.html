@@ -1,0 +1,70 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Manrope, sans-serif; color: #1C2B2D; }
+.s { width: 1920px; height: 1080px; padding: 90px 110px; position: relative; overflow: hidden; background: #F3EEE4; page-break-after: always; }
+h1 { font: 800 92px/1.05 Unbounded; letter-spacing: -.02em; }
+h2 { font: 800 64px/1.1 Unbounded; letter-spacing: -.02em; margin-bottom: 40px; }
+.k { font: 800 22px Manrope; letter-spacing: .14em; text-transform: uppercase; color: #0E7C7B; margin-bottom: 22px; }
+p, li { font-size: 34px; line-height: 1.4; font-weight: 600; }
+.foot { position: absolute; left: 110px; bottom: 50px; font-size: 22px; color: #6B7774; font-weight: 700; }
+.dark { background: #1C2B2D; color: #fff; }
+.dark .k { color: #F2B33D; }
+.num { font: 800 150px/1 Unbounded; color: #C9423A; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.card { background: #FFFDF8; border: 2px solid #E4DCCD; border-radius: 28px; padding: 34px; }
+.shot { border-radius: 24px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.4); width: 100%; height: 760px; object-fit: cover; object-position: top left; border: 2px solid #E4DCCD; }
+ul { padding-left: 34px; } li { margin: 12px 0; }
+b.g { color: #2E9E6B; } b.r { color: #C9423A; }
+table { border-collapse: collapse; width: 100%; font-size: 30px; }
+td { padding: 14px 10px; border-bottom: 2px solid #E4DCCD; font-weight: 700; } td:last-child { text-align: right; }
+</style></head><body>
+
+<section class="s dark">
+  <div style="display:flex;align-items:center;gap:40px;margin-top:180px">
+    <svg viewBox="0 0 40 40" width="200" height="200"><circle cx="20" cy="20" r="19" fill="#F3EEE4"/><path d="M5 22h7l3-8 5 15 4-11 3 4h8" fill="none" stroke="#C9423A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h1 style="font-size:150px;color:#fff">Qala Pulse</h1><p style="font-size:44px;color:#F2B33D;font-weight:800">Распределяем туристов по всей стране</p></div>
+  </div>
+  <p style="margin-top:80px;font-size:38px;color:#cfdad8;max-width:1500px">Карта 20 регионов: где людно, где свободно, сколько стоит ночь и что посмотреть — от Байтерека до впадины Карагие. Қаз · Рус · Eng · 中文</p>
+  <div class="foot" style="color:#9fb0ad">Órleu Hack 2026 · Кейс 2 «Путешествие по Казахстану» · команда kukagram · qala-pulse-mu.vercel.app</div>
+</section>
+
+<section class="s">
+  <div class="k">Проблема</div><h2>Все едут в одни и те же места</h2>
+  <div class="grid2">
+    <div><div class="num" style="font-size:120px;white-space:nowrap">729 тыс.</div><p>туристов в Алматы за июль–сентябрь 2025;<br>ночь в среднем <b class="r">26 877 ₸</b> — против 15 183 ₸ по стране</p>
+      <div class="num" style="margin-top:50px;font-size:120px;white-space:nowrap">207 тыс.</div><p>на Алаколе летом — <b class="r">в 2,8 раза</b> больше, чем там же весной</p></div>
+    <div class="card"><p style="margin-bottom:20px">А в это же лето:</p><table>
+      <tr><td>Уральск</td><td><b class="g">42 579</b></td></tr><tr><td>Атырау</td><td><b class="g">51 077</b></td></tr><tr><td>Тараз</td><td><b class="g">58 703</b></td></tr><tr><td>Улытау</td><td><b class="g">8 588</b></td></tr></table>
+      <p style="margin-top:24px;font-size:28px;color:#4a5757">Сервис в популярных местах не успевает за потоком (кейс: туалеты, мусор, связь в нацпарках), а остальные регионы турист просто не знает.</p></div>
+  </div>
+  <div class="foot">Туристы, обслуженные местами размещения, БНС АСПР РК, 2025</div>
+</section>
+
+<section class="s">
+  <div class="k">Решение</div><h2>Карта, которая показывает, где свободно</h2>
+  <div class="grid2" style="grid-template-columns:1.35fr 1fr">
+    <img class="shot" src="shot_map.png">
+    <ul><li>Регион окрашен по числу туристов в выбранный сезон</li><li>Переключаешь сезон — видно, когда Алаколь переполнен, а когда пуст</li><li><b>«Тише и дешевле»</b>: тот же отдых, туристов в разы меньше, экономия в ₸ за ночь</li><li>Подбор поездки: сезон, тип отдыха, бюджет</li></ul>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Визитка региона</div><h2>Достопримечательности, о которых не знают</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.2fr">
+    <img class="shot" src="shot_card.png" style="object-fit:cover;object-position:top">
+    <div><ul><li>74 места в 20 регионах с фото и описанием: Байтерек, Хан Шатыр, Чарын, Кольсай, <b>впадина Карагие, долина шаров Торыш, Бозжыра, Устюрт</b>, Музей Пугачёва в Уральске</li><li>Природные места помечены и стоят первыми</li><li>Цена ночи и калькулятор «ночи × люди»</li><li>Погода сейчас, ссылка «На карте»</li><li>4 языка — туристов из Китая в 2025 году <b>+46,8%</b></li></ul></div>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="k">Как сделали и что дальше</div><h2 style="color:#fff">Только реальные данные</h2>
+  <div class="grid2">
+    <ul style="color:#e6eeec"><li>Бюро нацстатистики: 20 регионов × 4 квартала 2025, сумма сходится с итогом по стране</li><li>Новые области 2022 (Абай, Жетісу, Ұлытау) собраны из районов</li><li>Википедия (CC BY-SA) — фото и описания, Open-Meteo — погода вживую</li><li>Две независимые проверки: глазами туриста и судьи — баги исправлены</li></ul>
+    <div class="card" style="background:#26393B;border-color:#3b5254;color:#fff"><p style="color:#F2B33D;font-weight:800">Кто платит (гипотеза)</p><ul style="color:#e6eeec;font-size:30px"><li>Турист — бесплатно</li><li>Акиматы и управления туризма — подробная аналитика по районам, продвижение «тихих» регионов</li><li>Гостиницы и турфирмы в «тихих» регионах — размещение в блоке «Тише и дешевле» с пометкой «реклама»</li></ul></div>
+  </div>
+  <div class="foot" style="color:#9fb0ad">Код: github.com/skibidist1/qala-pulse · демо: qala-pulse-mu.vercel.app · видео 1:22 в репозитории</div>
+</section>
+</body></html>
