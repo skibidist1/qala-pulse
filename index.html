@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qala Pulse — пульс туризма Казахстана</title>
+<meta name="description" content="Где в Казахстане людно, а где свободно, и сколько стоит ночь: официальная статистика по 20 регионам, 4 сезона, 4 языка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" class="logo" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--ink)"/><path d="M5 22h7l3-8 5 15 4-11 3 4h8" fill="none" stroke="var(--sun)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h1>Qala Pulse</h1><p id="tagline"></p></div>
+  </div>
+  <div class="langs" id="langs"></div>
+</header>
+
+<section class="controls">
+  <div class="seg" id="seasons" role="tablist"></div>
+  <div class="chips" id="types"></div>
+</section>
+
+<section class="kpis" id="kpis"></section>
+
+<main class="grid">
+  <section class="card mapcard">
+    <svg id="map" viewBox="0 0 960 560" role="img" aria-label="map"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+  <aside class="card detail" id="detail"></aside>
+  <section class="card list">
+    <div class="listhead"><h2 id="listTitle"></h2><div class="seg small" id="sorts"></div></div>
+    <ol id="rank"></ol>
+  </section>
+  <section class="card plan">
+    <h2 id="planTitle"></h2>
+    <div class="planrow">
+      <label><span id="planWhen"></span><select id="pWhen"></select></label>
+      <label><span id="planWhat"></span><select id="pWhat"></select></label>
+      <label><span id="planBudget"></span><input id="pBudget" type="range" min="8000" max="30000" step="1000" value="15000"><b id="pBudgetV"></b></label>
+    </div>
+    <ol id="planOut" class="planout"></ol>
+  </section>
+</main>
+
+<footer class="foot"><details><summary id="how"></summary><p id="howText"></p></details>
+<p class="src">Данные: <a href="https://stat.gov.kz/en/industries/business-statistics/stat-tourism/spreadsheets/" target="_blank" rel="noopener">stat.gov.kz</a> · погода: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Órleu Hack 2026, кейс 2 «Путешествие по Казахстану»</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="data/stats.js"></script>
+<script src="data/places.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

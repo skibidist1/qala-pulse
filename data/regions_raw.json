@@ -1,0 +1,737 @@
+{
+ "republicofkazakhstan": {
+  "name": "Republic of Kazakhstan",
+  "q1": {
+   "visitors": 1921253.0,
+   "rooms": 92046.0,
+   "occ_rooms": 27.7,
+   "rented": 1534234.0,
+   "price": 14159.0,
+   "places": 4313.0
+  },
+  "h1": {
+   "visitors": 4553805.0,
+   "rooms": 94176.0,
+   "occ_rooms": 31.6,
+   "rented": 3632236.0,
+   "price": 13699.0,
+   "places": 4442.0
+  },
+  "m9": {
+   "visitors": 7801343.0,
+   "rooms": 95035.0,
+   "occ_rooms": 33.6,
+   "rented": 6210480.0,
+   "price": 13874.0,
+   "places": 4499.0
+  },
+  "y": {
+   "visitors": 10087057.0,
+   "rooms": 94523.0,
+   "occ_rooms": 33.4,
+   "rented": 8117995.0,
+   "price": 15183.0,
+   "places": 4482.0
+  }
+ },
+ "abay": {
+  "name": "Abay",
+  "q1": {
+   "visitors": 26935.0,
+   "rooms": 6806.0,
+   "occ_rooms": 20.6,
+   "rented": 20107.0,
+   "price": 8752.0,
+   "places": 328.0
+  },
+  "h1": {
+   "visitors": 72984.0,
+   "rooms": 6701.0,
+   "occ_rooms": 24.3,
+   "rented": 60193.0,
+   "price": 10567.0,
+   "places": 324.0
+  },
+  "m9": {
+   "visitors": 207723.0,
+   "rooms": 6802.0,
+   "occ_rooms": 27.7,
+   "rented": 182671.0,
+   "price": 10408.0,
+   "places": 327.0
+  },
+  "y": {
+   "visitors": 247961.0,
+   "rooms": 6723.0,
+   "occ_rooms": 27.1,
+   "rented": 210392.0,
+   "price": 10806.0,
+   "places": 322.0
+  }
+ },
+ "akmola": {
+  "name": "Akmola",
+  "q1": {
+   "visitors": 113512.0,
+   "rooms": 6111.0,
+   "occ_rooms": 20.9,
+   "rented": 89247.0,
+   "price": 15137.0,
+   "places": 374.0
+  },
+  "h1": {
+   "visitors": 290575.0,
+   "rooms": 6257.0,
+   "occ_rooms": 25.4,
+   "rented": 230033.0,
+   "price": 13617.0,
+   "places": 389.0
+  },
+  "m9": {
+   "visitors": 530406.0,
+   "rooms": 6301.0,
+   "occ_rooms": 29.5,
+   "rented": 425862.0,
+   "price": 14470.0,
+   "places": 397.0
+  },
+  "y": {
+   "visitors": 681709.0,
+   "rooms": 6159.0,
+   "occ_rooms": 28.4,
+   "rented": 545735.0,
+   "price": 16713.0,
+   "places": 376.0
+  }
+ },
+ "aktobe": {
+  "name": "Аktobе",
+  "q1": {
+   "visitors": 65185.0,
+   "rooms": 2138.0,
+   "occ_rooms": 22.1,
+   "rented": 34554.0,
+   "price": 9092.0,
+   "places": 101.0
+  },
+  "h1": {
+   "visitors": 138909.0,
+   "rooms": 2204.0,
+   "occ_rooms": 23.3,
+   "rented": 73429.0,
+   "price": 9233.0,
+   "places": 107.0
+  },
+  "m9": {
+   "visitors": 233075.0,
+   "rooms": 2226.0,
+   "occ_rooms": 24.2,
+   "rented": 120805.0,
+   "price": 9470.0,
+   "places": 108.0
+  },
+  "y": {
+   "visitors": 284855.0,
+   "rooms": 2249.0,
+   "occ_rooms": 23.3,
+   "rented": 158013.0,
+   "price": 9621.0,
+   "places": 108.0
+  }
+ },
+ "almaty": {
+  "name": "Аlmaty",
+  "q1": {
+   "visitors": 161548.0,
+   "rooms": 5666.0,
+   "occ_rooms": 35.0,
+   "rented": 108263.0,
+   "price": 13786.0,
+   "places": 270.0
+  },
+  "h1": {
+   "visitors": 336528.0,
+   "rooms": 5906.0,
+   "occ_rooms": 35.7,
+   "rented": 230832.0,
+   "price": 14194.0,
+   "places": 285.0
+  },
+  "m9": {
+   "visitors": 530435.0,
+   "rooms": 6136.0,
+   "occ_rooms": 37.1,
+   "rented": 384542.0,
+   "price": 14873.0,
+   "places": 283.0
+  },
+  "y": {
+   "visitors": 658543.0,
+   "rooms": 6118.0,
+   "occ_rooms": 35.8,
+   "rented": 496140.0,
+   "price": 14947.0,
+   "places": 284.0
+  }
+ },
+ "atyrau": {
+  "name": "Аtyrau",
+  "q1": {
+   "visitors": 36750.0,
+   "rooms": 4206.0,
+   "occ_rooms": 11.7,
+   "rented": 41984.0,
+   "price": 13672.0,
+   "places": 132.0
+  },
+  "h1": {
+   "visitors": 83921.0,
+   "rooms": 4122.0,
+   "occ_rooms": 13.8,
+   "rented": 94186.0,
+   "price": 13599.0,
+   "places": 131.0
+  },
+  "m9": {
+   "visitors": 134998.0,
+   "rooms": 4274.0,
+   "occ_rooms": 15.0,
+   "rented": 152272.0,
+   "price": 13338.0,
+   "places": 136.0
+  },
+  "y": {
+   "visitors": 187174.0,
+   "rooms": 4335.0,
+   "occ_rooms": 15.5,
+   "rented": 223618.0,
+   "price": 13135.0,
+   "places": 138.0
+  }
+ },
+ "batyskazakhstan": {
+  "name": "Batys Kazakhstan",
+  "q1": {
+   "visitors": 38024.0,
+   "rooms": 2643.0,
+   "occ_rooms": 18.5,
+   "rented": 44833.0,
+   "price": 12477.0,
+   "places": 100.0
+  },
+  "h1": {
+   "visitors": 77081.0,
+   "rooms": 2696.0,
+   "occ_rooms": 18.3,
+   "rented": 92122.0,
+   "price": 12563.0,
+   "places": 104.0
+  },
+  "m9": {
+   "visitors": 119660.0,
+   "rooms": 2481.0,
+   "occ_rooms": 18.8,
+   "rented": 142515.0,
+   "price": 12329.0,
+   "places": 104.0
+  },
+  "y": {
+   "visitors": 160330.0,
+   "rooms": 2536.0,
+   "occ_rooms": 18.4,
+   "rented": 185232.0,
+   "price": 13685.0,
+   "places": 111.0
+  }
+ },
+ "zhambyl": {
+  "name": "Zhambyl",
+  "q1": {
+   "visitors": 44089.0,
+   "rooms": 2794.0,
+   "occ_rooms": 20.3,
+   "rented": 41415.0,
+   "price": 9585.0,
+   "places": 224.0
+  },
+  "h1": {
+   "visitors": 99852.0,
+   "rooms": 2777.0,
+   "occ_rooms": 21.8,
+   "rented": 95078.0,
+   "price": 9978.0,
+   "places": 230.0
+  },
+  "m9": {
+   "visitors": 158555.0,
+   "rooms": 2883.0,
+   "occ_rooms": 22.0,
+   "rented": 146952.0,
+   "price": 10325.0,
+   "places": 230.0
+  },
+  "y": {
+   "visitors": 212400.0,
+   "rooms": 2870.0,
+   "occ_rooms": 22.1,
+   "rented": 197788.0,
+   "price": 10881.0,
+   "places": 234.0
+  }
+ },
+ "zhetisu": {
+  "name": "Zhetisu",
+  "q1": {
+   "visitors": 44759.0,
+   "rooms": 7267.0,
+   "occ_rooms": 26.8,
+   "rented": 39523.0,
+   "price": 11532.0,
+   "places": 373.0
+  },
+  "h1": {
+   "visitors": 119124.0,
+   "rooms": 7994.0,
+   "occ_rooms": 29.3,
+   "rented": 101249.0,
+   "price": 11300.0,
+   "places": 400.0
+  },
+  "m9": {
+   "visitors": 326234.0,
+   "rooms": 8254.0,
+   "occ_rooms": 32.3,
+   "rented": 256224.0,
+   "price": 11886.0,
+   "places": 409.0
+  },
+  "y": {
+   "visitors": 381545.0,
+   "rooms": 7745.0,
+   "occ_rooms": 32.0,
+   "rented": 304384.0,
+   "price": 10950.0,
+   "places": 389.0
+  }
+ },
+ "karagandy": {
+  "name": "Кaragandy",
+  "q1": {
+   "visitors": 63446.0,
+   "rooms": 5095.0,
+   "occ_rooms": 22.1,
+   "rented": 52841.0,
+   "price": 13935.0,
+   "places": 259.0
+  },
+  "h1": {
+   "visitors": 193934.0,
+   "rooms": 5238.0,
+   "occ_rooms": 27.5,
+   "rented": 145332.0,
+   "price": 13572.0,
+   "places": 277.0
+  },
+  "m9": {
+   "visitors": 369973.0,
+   "rooms": 5289.0,
+   "occ_rooms": 30.7,
+   "rented": 264605.0,
+   "price": 13617.0,
+   "places": 279.0
+  },
+  "y": {
+   "visitors": 444187.0,
+   "rooms": 5154.0,
+   "occ_rooms": 30.9,
+   "rented": 329731.0,
+   "price": 15404.0,
+   "places": 276.0
+  }
+ },
+ "kostanay": {
+  "name": "Коstanay",
+  "q1": {
+   "visitors": 54777.0,
+   "rooms": 2219.0,
+   "occ_rooms": 37.6,
+   "rented": 49365.0,
+   "price": 8896.0,
+   "places": 131.0
+  },
+  "h1": {
+   "visitors": 127814.0,
+   "rooms": 2208.0,
+   "occ_rooms": 39.8,
+   "rented": 112626.0,
+   "price": 9124.0,
+   "places": 130.0
+  },
+  "m9": {
+   "visitors": 198609.0,
+   "rooms": 2263.0,
+   "occ_rooms": 39.2,
+   "rented": 184222.0,
+   "price": 9697.0,
+   "places": 130.0
+  },
+  "y": {
+   "visitors": 249899.0,
+   "rooms": 2275.0,
+   "occ_rooms": 37.8,
+   "rented": 235250.0,
+   "price": 10151.0,
+   "places": 128.0
+  }
+ },
+ "kyzylorda": {
+  "name": "Кyzylorda",
+  "q1": {
+   "visitors": 47946.0,
+   "rooms": 2151.0,
+   "occ_rooms": 14.5,
+   "rented": 25691.0,
+   "price": 11259.0,
+   "places": 172.0
+  },
+  "h1": {
+   "visitors": 103943.0,
+   "rooms": 2142.0,
+   "occ_rooms": 17.2,
+   "rented": 59803.0,
+   "price": 10915.0,
+   "places": 171.0
+  },
+  "m9": {
+   "visitors": 157500.0,
+   "rooms": 2112.0,
+   "occ_rooms": 17.4,
+   "rented": 94944.0,
+   "price": 11069.0,
+   "places": 169.0
+  },
+  "y": {
+   "visitors": 212278.0,
+   "rooms": 2119.0,
+   "occ_rooms": 17.5,
+   "rented": 126079.0,
+   "price": 10915.0,
+   "places": 158.0
+  }
+ },
+ "mangystau": {
+  "name": "Мangystau",
+  "q1": {
+   "visitors": 66450.0,
+   "rooms": 4044.0,
+   "occ_rooms": 23.6,
+   "rented": 66846.0,
+   "price": 15138.0,
+   "places": 108.0
+  },
+  "h1": {
+   "visitors": 213246.0,
+   "rooms": 4151.0,
+   "occ_rooms": 32.9,
+   "rented": 191165.0,
+   "price": 17603.0,
+   "places": 108.0
+  },
+  "m9": {
+   "visitors": 350702.0,
+   "rooms": 4049.0,
+   "occ_rooms": 36.4,
+   "rented": 335456.0,
+   "price": 18018.0,
+   "places": 106.0
+  },
+  "y": {
+   "visitors": 426818.0,
+   "rooms": 4055.0,
+   "occ_rooms": 34.9,
+   "rented": 419068.0,
+   "price": 16813.0,
+   "places": 104.0
+  }
+ },
+ "pavlodar": {
+  "name": "Pavlodar",
+  "q1": {
+   "visitors": 52908.0,
+   "rooms": 3480.0,
+   "occ_rooms": 30.2,
+   "rented": 47476.0,
+   "price": 12749.0,
+   "places": 141.0
+  },
+  "h1": {
+   "visitors": 129515.0,
+   "rooms": 3685.0,
+   "occ_rooms": 33.4,
+   "rented": 120770.0,
+   "price": 10857.0,
+   "places": 151.0
+  },
+  "m9": {
+   "visitors": 243261.0,
+   "rooms": 3741.0,
+   "occ_rooms": 34.6,
+   "rented": 215061.0,
+   "price": 11599.0,
+   "places": 149.0
+  },
+  "y": {
+   "visitors": 304025.0,
+   "rooms": 3709.0,
+   "occ_rooms": 34.5,
+   "rented": 268905.0,
+   "price": 13172.0,
+   "places": 150.0
+  }
+ },
+ "soltustikkazakhstan": {
+  "name": "Soltustik Кazakhstan",
+  "q1": {
+   "visitors": 27120.0,
+   "rooms": 2045.0,
+   "occ_rooms": 25.5,
+   "rented": 18372.0,
+   "price": 10973.0,
+   "places": 125.0
+  },
+  "h1": {
+   "visitors": 67809.0,
+   "rooms": 2068.0,
+   "occ_rooms": 27.9,
+   "rented": 46720.0,
+   "price": 9797.0,
+   "places": 126.0
+  },
+  "m9": {
+   "visitors": 133876.0,
+   "rooms": 2067.0,
+   "occ_rooms": 30.9,
+   "rented": 88727.0,
+   "price": 9465.0,
+   "places": 125.0
+  },
+  "y": {
+   "visitors": 164968.0,
+   "rooms": 2083.0,
+   "occ_rooms": 29.9,
+   "rented": 109907.0,
+   "price": 12345.0,
+   "places": 126.0
+  }
+ },
+ "turkistan": {
+  "name": "Turkistan",
+  "q1": {
+   "visitors": 61369.0,
+   "rooms": 3521.0,
+   "occ_rooms": 22.4,
+   "rented": 53890.0,
+   "price": 8817.0,
+   "places": 245.0
+  },
+  "h1": {
+   "visitors": 151096.0,
+   "rooms": 3479.0,
+   "occ_rooms": 25.7,
+   "rented": 133266.0,
+   "price": 9542.0,
+   "places": 251.0
+  },
+  "m9": {
+   "visitors": 251014.0,
+   "rooms": 3617.0,
+   "occ_rooms": 25.4,
+   "rented": 216247.0,
+   "price": 9889.0,
+   "places": 265.0
+  },
+  "y": {
+   "visitors": 347636.0,
+   "rooms": 3668.0,
+   "occ_rooms": 25.1,
+   "rented": 284055.0,
+   "price": 9385.0,
+   "places": 269.0
+  }
+ },
+ "ulytau": {
+  "name": "Ulytau",
+  "q1": {
+   "visitors": 6350.0,
+   "rooms": 309.0,
+   "occ_rooms": 20.7,
+   "rented": 6035.0,
+   "price": 10524.0,
+   "places": 28.0
+  },
+  "h1": {
+   "visitors": 14345.0,
+   "rooms": 322.0,
+   "occ_rooms": 25.0,
+   "rented": 14527.0,
+   "price": 11643.0,
+   "places": 30.0
+  },
+  "m9": {
+   "visitors": 22933.0,
+   "rooms": 332.0,
+   "occ_rooms": 26.8,
+   "rented": 23662.0,
+   "price": 12334.0,
+   "places": 31.0
+  },
+  "y": {
+   "visitors": 33162.0,
+   "rooms": 342.0,
+   "occ_rooms": 27.5,
+   "rented": 33070.0,
+   "price": 10624.0,
+   "places": 30.0
+  }
+ },
+ "shygyskazakhstan": {
+  "name": "Shygys Kazakhstan",
+  "q1": {
+   "visitors": 98908.0,
+   "rooms": 5782.0,
+   "occ_rooms": 26.5,
+   "rented": 50490.0,
+   "price": 11720.0,
+   "places": 371.0
+  },
+  "h1": {
+   "visitors": 214513.0,
+   "rooms": 5890.0,
+   "occ_rooms": 29.1,
+   "rented": 128080.0,
+   "price": 9421.0,
+   "places": 383.0
+  },
+  "m9": {
+   "visitors": 365532.0,
+   "rooms": 5999.0,
+   "occ_rooms": 30.8,
+   "rented": 252541.0,
+   "price": 9722.0,
+   "places": 405.0
+  },
+  "y": {
+   "visitors": 446790.0,
+   "rooms": 6050.0,
+   "occ_rooms": 31.4,
+   "rented": 314138.0,
+   "price": 12915.0,
+   "places": 412.0
+  }
+ },
+ "astanacity": {
+  "name": "Astana city",
+  "q1": {
+   "visitors": 314145.0,
+   "rooms": 9639.0,
+   "occ_rooms": 29.7,
+   "rented": 235822.0,
+   "price": 18156.0,
+   "places": 299.0
+  },
+  "h1": {
+   "visitors": 735658.0,
+   "rooms": 9688.0,
+   "occ_rooms": 34.5,
+   "rented": 551290.0,
+   "price": 18576.0,
+   "places": 309.0
+  },
+  "m9": {
+   "visitors": 1191096.0,
+   "rooms": 9737.0,
+   "occ_rooms": 35.8,
+   "rented": 862178.0,
+   "price": 18665.0,
+   "places": 312.0
+  },
+  "y": {
+   "visitors": 1604825.0,
+   "rooms": 9675.0,
+   "occ_rooms": 35.9,
+   "rented": 1159150.0,
+   "price": 19402.0,
+   "places": 317.0
+  }
+ },
+ "almatycity": {
+  "name": "Almaty city",
+  "q1": {
+   "visitors": 496944.0,
+   "rooms": 12327.0,
+   "occ_rooms": 39.3,
+   "rented": 398126.0,
+   "price": 24714.0,
+   "places": 383.0
+  },
+  "h1": {
+   "visitors": 1140049.0,
+   "rooms": 12552.0,
+   "occ_rooms": 43.6,
+   "rented": 895031.0,
+   "price": 25849.0,
+   "places": 377.0
+  },
+  "m9": {
+   "visitors": 1869375.0,
+   "rooms": 12340.0,
+   "occ_rooms": 46.6,
+   "rented": 1443070.0,
+   "price": 27720.0,
+   "places": 375.0
+  },
+  "y": {
+   "visitors": 2487889.0,
+   "rooms": 12512.0,
+   "occ_rooms": 46.8,
+   "rented": 1947214.0,
+   "price": 26877.0,
+   "places": 388.0
+  }
+ },
+ "shymkentcity": {
+  "name": "Shymkent city",
+  "q1": {
+   "visitors": 100088.0,
+   "rooms": 3803.0,
+   "occ_rooms": 36.5,
+   "rented": 109354.0,
+   "price": 12693.0,
+   "places": 149.0
+  },
+  "h1": {
+   "visitors": 242909.0,
+   "rooms": 4096.0,
+   "occ_rooms": 40.5,
+   "rented": 256504.0,
+   "price": 13375.0,
+   "places": 159.0
+  },
+  "m9": {
+   "visitors": 406386.0,
+   "rooms": 4132.0,
+   "occ_rooms": 42.4,
+   "rented": 417924.0,
+   "price": 14293.0,
+   "places": 159.0
+  },
+  "y": {
+   "visitors": 550063.0,
+   "rooms": 4146.0,
+   "occ_rooms": 43.1,
+   "rented": 570126.0,
+   "price": 13901.0,
+   "places": 162.0
+  }
+ }
+}
